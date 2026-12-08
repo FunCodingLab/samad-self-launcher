@@ -43,7 +43,6 @@ This extension solves both problems in a single click while reusing your existin
 * **Pure Vanilla JS:** No Node.js, npm, or build tools required.
 
 ## Project Structure
-
 ```
 samad-self-launcher/
 ├── manifest.json               # Extension blueprint, permissions, shortcuts, and entry points
@@ -60,7 +59,6 @@ samad-self-launcher/
     ├── title-locker.js         # Keeps custom tab titles locked permanently
     ├── week-navigator.js       # Shifts the meal schedule to the requested week
     └── self-selector.js        # Main page orchestrator that selects the target cafeteria
-
 ```
 
 ## Installation Guide (Ubuntu / Linux / Desktop Chrome)
@@ -68,8 +66,7 @@ samad-self-launcher/
 1. **Place the project folder in a permanent location** (do not delete or move this folder after loading it into Chrome):
 
    ```
-   mkdir -p ~/tools/samad-self-launcher
-   
+   mkdir -p ~/tools/samad-self-launcher   
    ```
 
    Ensure all folders (`config/`, `shared/`, `background/`, `content/`) and `manifest.json` are inside `~/tools/samad-self-launcher`.
@@ -115,7 +112,6 @@ All user settings live in a single file: **`config/selfs.config.js`**.
 ### 1. Configuring Cafeterias (`SELF_PRESETS`)
 
 Each item in `SELF_PRESETS` represents one browser tab to open:
-
 ```
 {
   selfName: "غذاخوری آزاد(برادران، ویونا)",
@@ -123,7 +119,6 @@ Each item in `SELF_PRESETS` represents one browser tab to open:
   matchMode: "exact",
   enabled: true
 }
-
 ```
 
 | Property | Type | Description | 
@@ -134,7 +129,6 @@ Each item in `SELF_PRESETS` represents one browser tab to open:
 | `enabled` | `boolean` | Set to `true` to open this cafeteria, or `false` to temporarily disable it without deleting the entry. | 
 
 ### 2. Configuring General Options (`LAUNCHER_OPTIONS`)
-
 ```
 const LAUNCHER_OPTIONS = Object.freeze({
   defaultWeekOffset: 1,
@@ -143,7 +137,6 @@ const LAUNCHER_OPTIONS = Object.freeze({
   domTimeoutMs: 25000,
   debug: false
 });
-
 ```
 
 | Option | Default | Description | 
@@ -157,7 +150,6 @@ const LAUNCHER_OPTIONS = Object.freeze({
 ## How Chrome Extensions Work (Simple Architecture Overview)
 
 A modern Chrome Extension (Manifest V3) is split into **two isolated worlds** that communicate through messages:
-
 ```
 +-------------------------------------------------------------------+
 |  1. BACKGROUND WORLD (background/service-worker.js)               |
@@ -175,7 +167,6 @@ A modern Chrome Extension (Manifest V3) is split into **two isolated worlds** th
 |  - CAN read/click HTML buttons and change document.title.         |
 |  - CANNOT create new browser tabs on its own.                     |
 +-------------------------------------------------------------------+
-
 ```
 
 ### Step-by-Step Execution Flow
