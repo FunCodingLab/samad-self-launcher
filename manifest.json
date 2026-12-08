@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Samad Multi-Self Launcher",
+  "version": "1.1.0",
+  "description": "Opens preconfigured Samad cafeteria tabs concurrently with week navigation and persistent custom tab titles.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "contextMenus"
+  ],
+  "action": {
+    "default_title": "Open Samad Selfs - Next Week (Right-click for week options)"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "linux": "Alt+Shift+S"
+      },
+      "description": "Launch all configured Samad selfs for the default week"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://samad.app/food/reserve*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/text-normalizer.js",
+        "content/dom-observer.js",
+        "content/title-locker.js",
+        "content/week-navigator.js",
+        "content/self-selector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
